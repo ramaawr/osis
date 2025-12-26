@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-OSIS | Website Resmi OSIS SMA IAS AL-JANNAH</title>
+    <meta name="description"
+        content="Platform digital resmi OSIS untuk publikasi kegiatan, pendataan pengurus & event, dan komunikasi siswa-sekolah">
+    <meta property="og:title" content="OSIS SMA AL-JANNAH | Website Resmi OSIS Sekolah">
+    <meta property="og:description"
+        content="Platform digital resmi OSIS untuk publikasi kegiatan, pendataan pengurus & event">
+    <meta property="og:type" content="website">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'blue-primary': '#0A66FF',
+                        'blue-luxury': '#1E63D0',
+                        'blue-dark': '#0B3C8A',
+                        'neutral-secondary': '#6B7280'
+                    },
+                    fontFamily: {
+                        'heading': ['Montserrat', 'sans-serif'],
+                        'body': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        /* Efek latar halus */
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(10, 102, 255, 0.02) 0%, rgba(255, 255, 255, 1) 100%);
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        /* Animasi lembut muncul dari bawah */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 1.2s ease-out forwards;
+        }
+
+        .fade-delay-1 {
+            animation-delay: 0.2s;
+        }
+
+        .fade-delay-2 {
+            animation-delay: 0.4s;
+        }
+
+        .fade-delay-3 {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Fade masuk halus */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                filter: blur(4px);
+            }
+
+            to {
+                opacity: 1;
+                filter: blur(0);
+            }
+        }
+
+        /* Kartu elegan */
+        .card-luxury {
+            box-shadow: 0 1px 3px rgba(11, 60, 138, 0.04);
+            transition: all 0.3s ease;
+            animation: fadeUp 1.4s ease-out forwards;
+        }
+
+        .card-luxury:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(11, 60, 138, 0.08);
+        }
+
+        /* Announcement bar lembut */
+        .announcement-bar {
+            background: linear-gradient(90deg, #0A66FF 0%, #1E63D0 100%);
+            animation: slideIn 1s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Navigasi */
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #0A66FF;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #0A66FF;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Tombol */
+        .btn-primary {
+            background: linear-gradient(135deg, #0A66FF 0%, #1E63D0 100%);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(10, 102, 255, 0.3);
+        }
+
+        .section-padding {
+            padding: 4rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .section-padding {
+                padding: 2.5rem 0;
+            }
+        }
+    </style>
+</head>
+
+
+<body class="font-body bg-white">
+    <!-- Announcement Bar -->
+    <div class="announcement-bar text-white py-2 px-4 text-center text-sm font-medium">
+        <div class="container mx-auto">
+            📢 Pendaftaran Event Leadership Training dibuka! Daftar sekarang →
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-blue-primary rounded-lg flex items-center justify-center">
+                        <span class="text-white font-heading font-bold text-lg">E</span>
+                    </div>
+                    <span class="font-heading font-bold text-xl text-blue-dark">OSIS SMA AL-JANNAH</span>
+                </div>
+
+                <div class="hidden md:flex space-x-8">
+                    <a href="#beranda" class="nav-link text-neutral-secondary font-medium">Beranda</a>
+                    <a href="#tentang" class="nav-link text-neutral-secondary font-medium">Tentang</a>
+                    <a href="#program" class="nav-link text-neutral-secondary font-medium">Program</a>
+                    <a href="#pengumuman" class="nav-link text-neutral-secondary font-medium">Pengumuman</a>
+                    <a href="#galeri" class="nav-link text-neutral-secondary font-medium">Galeri</a>
+                    <a href="#kontak" class="nav-link text-neutral-secondary font-medium">Kontak</a>
+                </div>
+
+                <button class="md:hidden text-blue-dark" onclick="toggleMobileMenu()">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4">
+                <div class="flex flex-col space-y-3">
+                    <a href="#beranda" class="text-neutral-secondary font-medium py-2">Beranda</a>
+                    <a href="#tentang" class="text-neutral-secondary font-medium py-2">Tentang</a>
+                    <a href="#program" class="text-neutral-secondary font-medium py-2">Program</a>
+                    <a href="#pengumuman" class="text-neutral-secondary font-medium py-2">Pengumuman</a>
+                    <a href="#galeri" class="text-neutral-secondary font-medium py-2">Galeri</a>
+                    <a href="#kontak" class="text-neutral-secondary font-medium py-2">Kontak</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="hero-gradient section-padding">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <h1 class="font-heading font-bold text-3xl md:text-4xl text-blue-dark leading-tight">
+                        Membangun Sekolah yang
+                        <span class="text-blue-primary">Lebih Baik</span>
+                    </h1>
+                    <p class="text-neutral-secondary leading-relaxed">
+                        Platform digital resmi OSIS untuk menghubungkan siswa, guru, dan seluruh komunitas sekolah.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <button class="btn-primary text-white px-6 py-3 rounded-lg font-medium">
+                            Lihat Program
+                        </button>
+                        <button
+                            class="border border-blue-primary text-blue-primary px-6 py-3 rounded-lg font-medium hover:bg-blue-primary hover:text-white transition-all duration-300">
+                            Daftar Event
+                        </button>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="bg-gradient-to-br from-blue-primary to-blue-luxury rounded-xl p-6 text-white">
+                        <div class="text-center space-y-3">
+                            <div
+                                class="w-16 h-16 bg-white bg-opacity-20 rounded-full mx-auto flex items-center justify-center">
+                                <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                                    <path
+                                        d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z" />
+                                </svg>
+                            </div>
+                            <h3 class="font-heading font-semibold">OSIS 2025/2026</h3>
+                            <p class="text-blue-100 text-sm">Bersama Membangun Masa Depan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Section -->
+    <section id="tentang" class="section-padding bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="font-heading font-bold text-2xl md:text-3xl text-blue-dark mb-3">Tentang OSIS</h2>
+                <p class="text-neutral-secondary max-w-xl mx-auto">
+                    Organisasi Siswa Intra Sekolah yang berkomitmen mengembangkan potensi siswa.
+                </p>
+            </div>
+
+            <!-- Visi Misi -->
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+                <div class="card-luxury bg-white p-8 rounded-xl">
+                    <div
+                        class="w-16 h-16 bg-blue-primary bg-opacity-10 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-blue-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-heading font-semibold text-xl text-blue-dark mb-4">Visi</h3>
+                    <p class="text-neutral-secondary leading-relaxed">
+                        Membangun OSIS yang komunikatif, supportif, dan kolaboratif
+                    </p>
+                </div>
+
+                <div class="card-luxury bg-white p-8 rounded-xl">
+                    <div
+                        class="w-16 h-16 bg-blue-primary bg-opacity-10 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-blue-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-heading font-semibold text-xl text-blue-dark mb-4">Misi</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-blue-primary rounded-full mt-2 flex-shrink-0"></div>
+                            <p class="text-neutral-secondary">Menciptakan sistem komunikasi yang terbuka, sehat, dan
+                                menghargai pendapat semua siswa.</p>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-blue-primary rounded-full mt-2 flex-shrink-0"></div>
+                            <p class="text-neutral-secondary">Menyusun AD/ART OSIS sebagai dasar aturan yang jelas dan
+                                terarah.</p>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-blue-primary rounded-full mt-2 flex-shrink-0"></div>
+                            <p class="text-neutral-secondary">Mengembangkan potensi, bakat, dan kreativitas siswa.</p>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-blue-primary rounded-full mt-2 flex-shrink-0"></div>
+                            <p class="text-neutral-secondary">Memperkuat karakter pengurus OSIS</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Struktur Organisasi -->
+            <div class="text-center mb-16">
+                <h3 class="font-heading font-bold text-3xl text-blue-dark mb-4">Struktur Organisasi</h3>
+                <p class="text-lg text-neutral-secondary">Pengurus OSIS periode 2025/2026</p>
+            </div>
+
+            <!-- 🔹START_ANGGOTA_OSIS🔹 -->
+            <!-- Pimpinan OSIS -->
+            <div class="mb-16">
+                <div class="text-center mb-8">
+                    <div
+                        class="inline-flex items-center gap-2 bg-blue-primary bg-opacity-10 px-4 py-2 rounded-full mb-4">
+                        <svg class="w-5 h-5 text-blue-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                        </svg>
+                        <span class="text-blue-primary font-medium">Pimpinan OSIS</span>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 max-w-2xl mx-auto">
+                    <div class="card-luxury bg-white p-8 rounded-2xl text-center cursor-pointer group"
+                        onclick="openPortfolio('Syahril Nizhom Nur Al Qodri', 'Ketua OSIS', 'XI IPS ', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                        <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                            <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Syahril Nizhom Nur Al Qodri"
+                                class="w-full h-full object-cover"
+                                onclick="openPortfolio('Syahril Nizhom Nur Al Qodri')" />
+                        </div>
+
+                        <h4 class="font-heading font-bold text-lg text-blue-dark mb-2">Syahril Nizhom Nur Al Qodri</h4>
+                        <p class="text-blue-primary font-semibold mb-1">Ketua OSIS</p>
+                        <p class="text-sm text-neutral-secondary">XI IPS </p>
+                    </div>
+
+                    <div class="card-luxury bg-white p-8 rounded-2xl text-center cursor-pointer group"
+                        onclick="openPortfolio('Pradana Ramadhan', 'Wakil Ketua OSIS', 'XI IPS ', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                        <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                            <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Pradana Ramadhan"
+                                class="w-full h-full object-cover" onclick="openPortfolio('Pradana Ramadhan')" />
+                        </div>
+
+                        <h4 class="font-heading font-bold text-lg text-blue-dark mb-2">Pradhana Ramadhan</h4>
+                        <p class="text-blue-primary font-semibold mb-1">Wakil Ketua OSIS</p>
+                        <p class="text-sm text-neutral-secondary">XI IPA 1</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Badan Pengurus Harian -->
+            <div class="mb-16">
+                <div class="text-center mb-8">
+                    <div class="inline-flex items-center gap-2 bg-green-100 px-4 py-2 rounded-full mb-4">
+                        <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        <span class="text-green-600 font-medium">Badan Pengurus Harian</span>
+                    </div>
+                </div>
+
+                <!-- Grid utama: 4 kartu -->
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+
+                    <!-- Kartu 1 -->
+                    <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                        onclick="openPortfolio('Cahaya Kurnia Dewi', 'Sekretaris I', 'XI IPS ', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                        <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                            <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Cahaya Kurnia Dewi"
+                                class="w-full h-full object-cover" onclick="openPortfolio('Cahaya Kurnia Dewi')" />
+                        </div>
+
+                        <h4 class="font-heading font-semibold text-blue-dark mb-2">Cahaya Kurnia Dewi</h4>
+                        <p class="text-green-600 font-medium mb-1">Sekretaris I</p>
+                        <p class="text-sm text-neutral-secondary">XI IPS</p>
+                    </div>
+
+                    <!-- Kartu 2 -->
+                    <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                        onclick="openPortfolio('Zivanna Azzahra Prasetyo', 'Sekretaris II', 'X-Y', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                        <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                            <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Zivanna Azzahra Prasetyo"
+                                class="w-full h-full object-cover"
+                                onclick="openPortfolio('Zivanna Azzahra Prasetyo')" />
+                        </div>
+
+                        <h4 class="font-heading font-semibold text-blue-dark mb-2">Zivanna Azzahra Prasetyo</h4>
+                        <p class="text-green-600 font-medium mb-1">Sekretaris II</p>
+                        <p class="text-sm text-neutral-secondary">X-Y</p>
+                    </div>
+
+                    <!-- Kartu 3 -->
+                    <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                        onclick="openPortfolio('Hafeeza Azzahra Prasetyo', 'Bendahara I', 'XI IPS', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                        <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                            <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Hafeeza Azzahra Prasetyo"
+                                class="w-full h-full object-cover"
+                                onclick="openPortfolio('Hafeeza Azzahra Prasetyo')" />
+                        </div>
+
+                        <h4 class="font-heading font-semibold text-blue-dark mb-2">Hafeeza Azzahra Siregar</h4>
+                        <p class="text-green-600 font-medium mb-1">Bendahara I</p>
+                        <p class="text-sm text-neutral-secondary">XI IPS</p>
+                    </div>
+
+                    <!-- Kartu 4 -->
+                    <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                        onclick="openPortfolio('Maula Tsabitah Sharliz', 'Bendahara II', 'XI IPA 1', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                        <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                            <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Maula Tsabitah Sharliz"
+                                class="w-full h-full object-cover" onclick="openPortfolio('Maula Tsabitah Sharliz')" />
+                        </div>
+
+                        <h4 class="font-heading font-semibold text-blue-dark mb-2">Maula Tsabitah Sharliz</h4>
+                        <p class="text-green-600 font-medium mb-1">Bendahara II</p>
+                        <p class="text-sm text-neutral-secondary">XI IPA 1</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Divisi-Divisi -->
+            <div class="space-y-12">
+                <!-- Divisi Islam -->
+                <div class="bg-purple-50 rounded-3xl p-8">
+                    <div class="text-center mb-8">
+                        <div class="inline-flex items-center gap-2 bg-purple-100 px-4 py-2 rounded-full mb-4">
+                            <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+                            </svg>
+                            <span class="text-purple-600 font-medium">Divisi Islam</span>
+                        </div>
+                        <p class="text-neutral-secondary">Mengelola kegiatan keagamaan dan spiritual</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <!-- Kartu 1 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Ali Targhib Siregar', 'Ketua Divisi Islam', 'X-Y', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Ali Targhib Siregar"
+                                    class="w-full h-full object-cover" onclick="openPortfolio('Ali Targhib Siregar')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Ali Targhib Siregar</h5>
+                            <p class="text-purple-600 font-medium mb-1 text-sm">Ketua Divisi Islam</p>
+                            <p class="text-xs text-neutral-secondary">X-Y</p>
+                        </div>
+
+                        <!-- Kartu 2 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Rafly Ahmad', 'Wakil Ketua Divisi Islam', 'XI IPS', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Rafly Ahmad"
+                                    class="w-full h-full object-cover" onclick="openPortfolio('Rafly Ahmad')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Rafly Ahmad</h5>
+                            <p class="text-purple-600 font-medium mb-1 text-sm">Wakil Ketua Divisi Islam</p>
+                            <p class="text-xs text-neutral-secondary">XI IPS</p>
+                        </div>
+
+                        <!-- Kartu 3 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Muhamad Zulfahmi Erdiansyah', 'Anggota Divisi Islam', 'X-X', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Muhamad Zulfahmi Erdiansyah"
+                                    class="w-full h-full object-cover"
+                                    onclick="openPortfolio('Muhamad Zulfahmi Erdiansyah')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Muhammad Zulfahmi Erdiansyah</h5>
+                            <p class="text-purple-600 font-medium mb-1 text-sm">Anggota Divisi Islam</p>
+                            <p class="text-xs text-neutral-secondary">X-X</p>
+                        </div>
+
+                        <!-- Kartu 4 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Shofiyyah Maaziyatul Kayyisah', 'Anggota Divisi Islam', 'X-Y', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Shofiyyah Maaziyatul Kayyisah"
+                                    class="w-full h-full object-cover"
+                                    onclick="openPortfolio('Shofiyyah Maaziyatul Kayyisah')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Shofiyyah Maaziyatul Kayyisah
+                            </h5>
+                            <p class="text-purple-600 font-medium mb-1 text-sm">Anggota Divisi Islam</p>
+                            <p class="text-xs text-neutral-secondary">X-Y</p>
+                        </div>
+
+                        <!-- Kartu 5 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Ameera Fauziyah Agniasto', 'Anggota Divisi Islam', 'X-X', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Ameera Fauziyah Agniasto"
+                                    class="w-full h-full object-cover"
+                                    onclick="openPortfolio('Ameera Fauziyah Agniasto')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Ameera Fauziyah Agniasto</h5>
+                            <p class="text-purple-600 font-medium mb-1 text-sm">Anggota Divisi Islam</p>
+                            <p class="text-xs text-neutral-secondary">X-X</p>
+                        </div>
+
+                        <!-- Kartu 6 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Abdurrahman Ikhsanurrasyad', 'Anggota Divisi Islam', 'X-Z', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Abdurrahman Ikhsanurrasyad"
+                                    class="w-full h-full object-cover"
+                                    onclick="openPortfolio('Abdurrahman Ikhsanurrasyad')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Abdurrahman Ikhsanurrasyad</h5>
+                            <p class="text-purple-600 font-medium mb-1 text-sm">Anggota Divisi Islam</p>
+                            <p class="text-xs text-neutral-secondary">X-Z</p>
+                        </div>
+
+                        <!-- Kartu 7 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Muhamad Farhan', 'Anggota Divisi Islam', 'XI IPA 1', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Muhamad Farhan"
+                                    class="w-full h-full object-cover" onclick="openPortfolio('Muhamad Farhan')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Muhammad Farhan</h5>
+                            <p class="text-purple-600 font-medium mb-1 text-sm">Anggota Divisi Islam</p>
+                            <p class="text-xs text-neutral-secondary">XI IPA 1</p>
+                        </div>
+
+                        <!-- Kartu 8 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Aisyah Hasanah Putri', 'Anggota Divisi Islam', 'X-X', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Aisyah Hasanah Putri"
+                                    class="w-full h-full object-cover"
+                                    onclick="openPortfolio('Aisyah Hasanah Putri')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Aisyah Hasanah Putri</h5>
+                            <p class="text-purple-600 font-medium mb-1 text-sm">Anggota Divisi Islam</p>
+                            <p class="text-xs text-neutral-secondary">X-X</p>
+                        </div>
+
+                        <!-- Kartu 9 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Tsamara Nasywa', 'Anggota Divisi Islam', 'XI IPA 1', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Tsamara Nasywa"
+                                    class="w-full h-full object-cover" onclick="openPortfolio('Tsamara Nasywa')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Tsamara Nasywa</h5>
+                            <p class="text-purple-600 font-medium mb-1 text-sm">Anggota Divisi Islam</p>
+                            <p class="text-xs text-neutral-secondary">XI IPA 1</p>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Divisi Alam -->
+                <div class="bg-emerald-50 rounded-3xl p-8">
+                    <div class="text-center mb-8">
+                        <div class="inline-flex items-center gap-2 bg-emerald-100 px-4 py-2 rounded-full mb-4">
+                            <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                            </svg>
+                            <span class="text-emerald-600 font-medium">Divisi Alam</span>
+                        </div>
+                        <p class="text-neutral-secondary">Peduli lingkungan dan kegiatan outdoor</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <!-- 1 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Faizah hadya Ayska', 'Ketua Divisi Alam', 'XI IPS', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Faizah hadya Ayska"
+                                    class="w-full h-full object-cover" onclick="openPortfolio('Faizah hadya Ayska')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Faizah hadya Ayska</h5>
+                            <p class="text-emerald-600 font-medium mb-1 text-sm">Ketua Divisi Alam</p>
+                            <p class="text-xs text-neutral-secondary">XI IPS</p>
+                        </div>
+
+                        <!-- 2 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Muhamad Sulthan Rafi Al Fath', 'Wakil Ketua Divisi Alam', 'XI IPA 1', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Muhamad Sulthan Rafi Al Fath"
+                                    class="w-full h-full object-cover"
+                                    onclick="openPortfolio('Muhamad Sulthan Rafi Al Fath')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Muhamad Sulthan Rafi Al Fath</h5>
+                            <p class="text-emerald-600 font-medium mb-1 text-sm">Wakil Ketua Divisi Alam</p>
+                            <p class="text-xs text-neutral-secondary">XI IPA 1</p>
+                        </div>
+
+                        <!-- 3 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Putri Jasmine Chikaerya', 'Anggota Divisi Alam', 'X-X<', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Putri Jasmine Chikaerya"
+                                    class="w-full h-full object-cover"
+                                    onclick="openPortfolio('Putri Jasmine Chikaerya')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Putri Jasmine Chikaerya</h5>
+                            <p class="text-emerald-600 font-medium mb-1 text-sm">Anggota Divisi Alam</p>
+                            <p class="text-xs text-neutral-secondary">X-X</p>
+                        </div>
+
+                        <!-- 4 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Narpati Abimanyu Cayapati Kumala Suseno', 'Anggota Divisi Alam', 'X-Y', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg"
+                                    alt="Narpati Abimanyu Cayapati Kumala Suseno" class="w-full h-full object-cover"
+                                    onclick="openPortfolio('Narpati Abimanyu Cayapati Kumala Suseno')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Narpati Abimanyu Cayapata Kumala
+                                Suseno</h5>
+                            <p class="text-emerald-600 font-medium mb-1 text-sm">Anggota Divisi Alam</p>
+                            <p class="text-xs text-neutral-secondary">X-Y</p>
+                        </div>
+
+                        <!-- 5 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Rayyan Afwan Prabhaswara', 'Anggota Divisi Alam', 'X-Y', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Rayyan Afwan Prabhaswara"
+                                    class="w-full h-full object-cover"
+                                    onclick="openPortfolio('Rayyan Afwan Prabhaswara')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Rayyan Afwan Prabhaswara</h5>
+                            <p class="text-emerald-600 font-medium mb-1 text-sm">Anggota Divisi Alam</p>
+                            <p class="text-xs text-neutral-secondary">X-Y</p>
+                        </div>
+
+                        <!-- 6 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Rakhi Anugrah Putra', 'Anggota Divisi Alam', 'X-X', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Rakhi Anugrah Putra"
+                                    class="w-full h-full object-cover" onclick="openPortfolio('Rakhi Anugrah Putra')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Rakhi Anugrah Putra</h5>
+                            <p class="text-emerald-600 font-medium mb-1 text-sm">Anggota Divisi Alam</p>
+                            <p class="text-xs text-neutral-secondary">X-X</p>
+                        </div>
+
+                        <!-- 7 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Indira Falisha Octypravinta', 'Anggota Divisi Alam', 'X-X', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Indira Falisha Octypravinta"
+                                    class="w-full h-full object-cover"
+                                    onclick="openPortfolio('Indira Falisha Octypravinta')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Indira Falisha Octypravinta</h5>
+                            <p class="text-emerald-600 font-medium mb-1 text-sm">Anggota Divisi Alam</p>
+                            <p class="text-xs text-neutral-secondary">X-X</p>
+                        </div>
+
+                        <!-- 8 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Ghani Altamis Putra Ramdani', 'Anggota Divisi Alam', 'X-X', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Ghani Altamis Putra Ramdani"
+                                    class="w-full h-full object-cover"
+                                    onclick="openPortfolio('Ghani Altamis Putra Ramdani')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Ghani Altamis Putra Ramdani</h5>
+                            <p class="text-emerald-600 font-medium mb-1 text-sm">Anggota Divisi Alam</p>
+                            <p class="text-xs text-neutral-secondary">X-X</p>
+                        </div>
+
+                        <!-- Kosong kanan bawah -->
+                        <div></div>
+                    </div>
+                </div>
+
+
+                <!-- Divisi Sains -->
+                <div class="bg-cyan-50 rounded-3xl p-8">
+                    <div class="text-center mb-8">
+                        <div class="inline-flex items-center gap-2 bg-cyan-100 px-4 py-2 rounded-full mb-4">
+                            <svg class="w-5 h-5 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                            </svg>
+                            <span class="text-cyan-600 font-medium">Divisi Sains</span>
+                        </div>
+                        <p class="text-neutral-secondary">Mengembangkan minat sains dan teknologi</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <!-- 1 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Nabil Muhamad Ali Hilabi', 'Ketua Divisi Sains', 'X-Y', 'Ketua AJSSR, memiliki skill public speaking, problem solving, dan kepemimpinan. Berpengalaman mengelola organisasi, bekerja sama dalam tim, dan mengambil keputusan efektif.', ['Leadership', 'Public Speaking', 'Problem Solving'], ['Menjabat Menjadi Ketua AJSSR 2025/2026', 'Aktif dalam berorganisasi sejak jenjang SD/SMP', 'aktif berpartisipasi dalam banyak kegiatan, atau proyek komunitas menunjukkan kemampuan kerja sama dan kepemimpinan.'], {instagram: 'bilhilabi', whatsapp: '6287786447938'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Nabil Muhamad Ali Hilabi"
+                                    class="w-full h-full object-cover"
+                                    onclick="openPortfolio('Nabil Muhamad Ali Hilabi')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Nabil Muhamad Ali Hilabi</h5>
+                            <p class="text-cyan-600 font-medium mb-1 text-sm">Ketua Divisi Sains</p>
+                            <p class="text-xs text-neutral-secondary">X-Y</p>
+                        </div>
+
+                        <!-- 2 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Salsabila Wiranda Satya', 'Wakil Ketua Divisi Sains', 'XII IPA 1', 'disiplin, bertanggung jawab, dan mampu mengambil keputusan dengan bijak, terbiasa bekerja sama dalam tim, bersemangat mempelajari hal baru, serta berkomitmen memberikan hasil terbaik dalam setiap kesempatan, saya memiliki kemampuan dalam berkomunikasi dengan baik, mengatur waktu secara efektif, serta mengembangkan ide-ide kreatif dalam berbagai kegiatan.', ['Teamwork', 'Public Speaking', 'Creativity'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'salsabila_wiranda', whatsapp: '6282117201695'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Salsabila Wiranda Satya"
+                                    class="w-full h-full object-cover"
+                                    onclick="openPortfolio('Salsabila Wiranda Satya')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Salsabila Wiranda Satya</h5>
+                            <p class="text-cyan-600 font-medium mb-1 text-sm">Wakil Ketua Divisi Sains</p>
+                            <p class="text-xs text-neutral-secondary">XI IPA 1</p>
+                        </div>
+
+                        <!-- 3 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Muhammad Rasyid Al Hakim', 'Anggota Divisi Sains', 'X-X', 'Dengan semangat belajar yang saya miliki, saya ingin terus berkembang sebagai seseorang yang ilmiah sekaligus artistik menciptakan karya yang tidak hanya indah, tetapi juga bermakna.', ['Kimia', 'Desaingrafis', 'Kreatif'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'rasyidalh28', whatsapp: '6285772366819'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Muhammad Rasyid Al Hakim"
+                                    class="w-full h-full object-cover"
+                                    onclick="openPortfolio('Muhammad Rasyid Al Hakim')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Muhammad Rasyid Al Hakim</h5>
+                            <p class="text-cyan-600 font-medium mb-1 text-sm">Anggota Divisi Sains</p>
+                            <p class="text-xs text-neutral-secondary">X-X</p>
+                        </div>
+
+                        <!-- 4 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Callysta Putri Kinanthi', 'Anggota Divisi Sains', 'X-Z', 'Saya memiliki karakter disiplin, bertanggungjawab dan problem solving. Berpengalaman dalam OSIS sejak SMP selama 2 periode, mampu bekerja sama dalam tim dengan baik, dapat memberikan ide ide kreatif serta sangat terbuka dengan hal hal atau pengetahuan baru. Saya juga senang berkarya dan berinovasi dengan ide yang saya miliki.', ['Kreatif', 'Mendesain', 'Melukis'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'kinaannc', whatsapp: '6282128746344'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Callysta Putri Kinanthi"
+                                    class="w-full h-full object-cover"
+                                    onclick="openPortfolio('Callysta Putri Kinanthi')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Callysta Putri Kinanthi</h5>
+                            <p class="text-cyan-600 font-medium mb-1 text-sm">Anggota Divisi Sains</p>
+                            <p class="text-xs text-neutral-secondary">X-Z</p>
+                        </div>
+
+                        <!-- 5 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Erlyn Ayana Amabella', 'Anggota Divisi Sains', 'XI IPA 2', 'menyukai hal-hal yang berkaitan dengan seni dan kreativitas, senang membuat mading dengan ide-ide unik, menulis fakta menarik dan menghiasinya agar lebih menarik untuk dibaca, saya juga senang berkerja sama dalam tim.', ['Menggambar', 'Editing', 'Desain'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'erlyn_ayana', whatsapp: '6281293599684'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Erlyn Ayana Amabella"
+                                    class="w-full h-full object-cover"
+                                    onclick="openPortfolio('Erlyn Ayana Amabella')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Erlyn Ayana Amabella</h5>
+                            <p class="text-cyan-600 font-medium mb-1 text-sm">Anggota Divisi Sains</p>
+                            <p class="text-xs text-neutral-secondary">XI IPA 2</p>
+                        </div>
+
+                        <!-- 6 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Syrena Filardha Hastoro', 'Anggota Divisi Sains', 'X-Z', 'Pengalaman organisasi saya adalah laskar, pmr dan osis untuk sekarang. Prestasi yang saya miliki hampir semuanya ada di renang. Kemampuan yang saya miliki adalah kemampuan kreatif, komunikasi, mengelola waktu.', ['Berenang', 'Olahraga', 'Kreatif'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syrfild_', whatsapp: '6281290707302'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Syrena Filardha Hastoro"
+                                    class="w-full h-full object-cover"
+                                    onclick="openPortfolio('Syrena Filardha Hastoro')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Syrena Filardha Hastoro</h5>
+                            <p class="text-cyan-600 font-medium mb-1 text-sm">Anggota Divisi Sains</p>
+                            <p class="text-xs text-neutral-secondary">X-Z</p>
+                        </div>
+
+                        <!-- 7 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Raisa Adila Fakhriah', 'Anggota Divisi Sains', 'X-Z', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Raisa Adila Fakhriah"
+                                    class="w-full h-full object-cover"
+                                    onclick="openPortfolio('Raisa Adila Fakhriah')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Raisa Adila Fakhriah</h5>
+                            <p class="text-cyan-600 font-medium mb-1 text-sm">Anggota Divisi Sains</p>
+                            <p class="text-xs text-neutral-secondary">X-Z</p>
+                        </div>
+
+                        <!-- Slot kosong kanan bawah -->
+                        <div></div>
+                        <div></div>
+                    </div>
+                </div>
+
+                <!-- Divisi Kreatif -->
+                <div class="bg-orange-50 rounded-3xl p-8">
+                    <div class="text-center mb-8">
+                        <div class="inline-flex items-center gap-2 bg-orange-100 px-4 py-2 rounded-full mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.5" class="w-5 h-5 text-orange-400">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9.53 16.122a3 3 0 0 0-5.78 1.128 2.25 2.25 0 0 1-2.4 2.245 4.5 4.5 0 0 0 8.4-2.245c0-.399-.078-.78-.22-1.128Zm0 0a15.998 15.998 0 0 0 3.388-1.62m-5.043-.025a15.994 15.994 0 0 1 1.622-3.395m3.42 3.42a15.995 15.995 0 0 0 4.764-4.648l3.876-5.814a1.151 1.151 0 0 0-1.597-1.597L14.146 6.32a15.996 15.996 0 0 0-4.649 4.763m3.42 3.42a6.776 6.776 0 0 0-3.42-3.42" />
+                            </svg>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM21 5a2 2 0 00-2-2h-4a2 2 0 00-2 2v12a4 4 0 004 4h4a2 2 0 002-2V5z" />
+                            </svg>
+                            <span class="text-orange-600 font-medium">Divisi Kreatif</span>
+                        </div>
+                        <p class="text-neutral-secondary">Seni, desain, dan konten kreatif</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <!-- 1 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Salsabila Zahra Anjani', 'Ketua Divisi Kreatif', 'XI IPS 2', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Salsabila Zahra Anjani"
+                                    class="w-full h-full object-cover"
+                                    onclick="openPortfolio('Salsabila Zahra Anjani')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Salsabila Zahra Anjani</h5>
+                            <p class="text-orange-600 font-medium mb-1 text-sm">Ketua Divisi Kreatif</p>
+                            <p class="text-xs text-neutral-secondary">XI IPA 2</p>
+                        </div>
+
+                        <!-- 2 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Tenaya Aisa Selvira', 'Wakil Ketua Divisi Kreatif', 'XI IPS', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Tenaya Aisa Selvira"
+                                    class="w-full h-full object-cover" onclick="openPortfolio('Tenaya Aisa Selvira')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Tenaya Aisa Selvira</h5>
+                            <p class="text-orange-600 font-medium mb-1 text-sm">Wakil Ketua Divisi Kreatif</p>
+                            <p class="text-xs text-neutral-secondary">XI IPS</p>
+                        </div>
+
+                        <!-- 3 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Vania Adzka', 'Anggota Divisi Kreatifs', 'X-Y', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Vania Adzka"
+                                    class="w-full h-full object-cover" onclick="openPortfolio('Vania Adzka')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Vania Adzka</h5>
+                            <p class="text-orange-600 font-medium mb-1 text-sm">Anggota Divisi Kreatif</p>
+                            <p class="text-xs text-neutral-secondary">X-Y</p>
+                        </div>
+
+                        <!-- 4 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Syifa Sauqiya Ayudiani', 'Anggota Divisi Kreatif', 'X-Z', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Syifa Sauqiya Ayudiani"
+                                    class="w-full h-full object-cover"
+                                    onclick="openPortfolio('Syifa Sauqiya Ayudiani')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Syifa Sauqiya Ayudiani</h5>
+                            <p class="text-orange-600 font-medium mb-1 text-sm">Anggota Divisi Kreatif</p>
+                            <p class="text-xs text-neutral-secondary">X-Z</p>
+                        </div>
+
+                        <!-- 5 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Abyan Rajendra Sakha', 'Anggota Divisi Kreatif', 'X-Y', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Abyan Rajendra Sakha"
+                                    class="w-full h-full object-cover"
+                                    onclick="openPortfolio('Abyan Rajendra Sakha')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Abyan Rajendra Sakha</h5>
+                            <p class="text-orange-600 font-medium mb-1 text-sm">Anggota Divisi Kreatif</p>
+                            <p class="text-xs text-neutral-secondary">X-Y</p>
+                        </div>
+
+                        <!-- 6 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Hanif Arkan Pramono', 'Anggota Divisi Kreatif', 'X-X', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Hanif Arkan Pramono"
+                                    class="w-full h-full object-cover" onclick="openPortfolio('Hanif Arkan Pramono')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Hanif Arkan Pramono</h5>
+                            <p class="text-orange-600 font-medium mb-1 text-sm">Anggota Divisi Kreatif</p>
+                            <p class="text-xs text-neutral-secondary">X-X</p>
+                        </div>
+
+                        <!-- 7 (pojok kiri baris terakhir) -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Hafuza Afzar Narmadi', 'Anggota Divisi Kreatif', 'X-X', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Hafuza Afzar Narmadi"
+                                    class="w-full h-full object-cover"
+                                    onclick="openPortfolio('Hafuza Afzar Narmadi')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Hafuza Afzar Narmadi</h5>
+                            <p class="text-orange-600 font-medium mb-1 text-sm">Anggota Divisi Kreatif</p>
+                            <p class="text-xs text-neutral-secondary">X-X</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Divisi Humas -->
+                <div class="bg-pink-50 rounded-3xl p-8">
+                    <div class="text-center mb-8">
+                        <div class="inline-flex items-center gap-2 bg-pink-100 px-4 py-2 rounded-full mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" class="w-5 h-5 text-pink-600">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.076-4.076 a1.526 1.526 0 0 1 1.037-.443  48.282 48.282 0 0 0 5.68-.494 c1.584-.233 2.707-1.626 2.707-3.228V6.741 c0-1.602-1.123-2.995-2.707-3.228 A48.394 48.394 0 0 0 12 3 c-2.392 0-4.744.175-7.043.513 C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z" />
+                            </svg>
+
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M7 8h10M7 12h6m5 8a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span class="text-pink-600 font-medium">Divisi Humas</span>
+                        </div>
+                        <p class="text-neutral-secondary">Komunikasi, publikasi, dan relasi antar siswa atau pihak luar
+                        </p>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <!-- 1 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Bilqis Mahira Mawardi', 'Ketua Divisi Humas', 'X-X', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Bilqis Mahira Mawardi"
+                                    class="w-full h-full object-cover"
+                                    onclick="openPortfolio('Bilqis Mahira Mawardi')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Bilqis Mahira Mawardi</h5>
+                            <p class="text-pink-600 font-medium mb-1 text-sm">Ketua Divisi Humas</p>
+                            <p class="text-xs text-neutral-secondary">XI IPS</p>
+                        </div>
+
+                        <!-- 2 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Syawntel Baliana Hastoro', 'Wakil Ketua Divisi Sains', 'XI IPS', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Syawntel Baliana Hastoro"
+                                    class="w-full h-full object-cover"
+                                    onclick="openPortfolio('Syawntel Baliana Hastoro')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Syawntel Baliana Hastoro</h5>
+                            <p class="text-pink-600 font-medium mb-1 text-sm">Wakil Ketua Divisi Sains</p>
+                            <p class="text-xs text-neutral-secondary">XI IPS</p>
+                        </div>
+
+                        <!-- 3 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Ayesha Khizie', 'Anggota Divisi Humas', 'X-Y', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Ayesha Khizie"
+                                    class="w-full h-full object-cover" onclick="openPortfolio('Ayesha Khizie')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Ayesha Khizie</h5>
+                            <p class="text-pink-600 font-medium mb-1 text-sm">Anggota Divisi Humas</p>
+                            <p class="text-xs text-neutral-secondary">X-Y</p>
+                        </div>
+
+                        <!-- 4 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Intizar Najla Alvianshar', 'Anggota Divisi Humas', 'X-X', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Intizar Najla Alvianshar"
+                                    class="w-full h-full object-cover"
+                                    onclick="openPortfolio('Intizar Najla Alvianshar')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Intizar Najla Alvianshar</h5>
+                            <p class="text-pink-600 font-medium mb-1 text-sm">Anggota Divisi Humas</p>
+                            <p class="text-xs text-neutral-secondary">XI IPS</p>
+                        </div>
+
+                        <!-- 5 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Hazhizhi Athaillah Audi Pane', 'Anggota Divisi Humas', 'X-Z', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Hazhizhi Athaillah Audi Pane"
+                                    class="w-full h-full object-cover"
+                                    onclick="openPortfolio('Hazhizhi Athaillah Audi Pane')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Hazhizhi Athaillah Audi Pane</h5>
+                            <p class="text-pink-600 font-medium mb-1 text-sm">Anggota Divisi Humas</p>
+                            <p class="text-xs text-neutral-secondary">X-Z</p>
+                        </div>
+
+                        <!-- 6 -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Sesario Putra Ahmad', 'Anggota Divisi Humas', 'X-X', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Sesario Putra Ahmad"
+                                    class="w-full h-full object-cover" onclick="openPortfolio('Sesario Putra Ahmad')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Sesario Putra Ahmad</h5>
+                            <p class="text-pink-600 font-medium mb-1 text-sm">Anggota Divisi Humas</p>
+                            <p class="text-xs text-neutral-secondary">X-X</p>
+                        </div>
+
+                        <!-- 7 (pojok kiri baris terakhir) -->
+                        <div class="card-luxury bg-white p-6 rounded-2xl text-center cursor-pointer group"
+                            onclick="openPortfolio('Tyvanie Rahman', 'Anggota Divisi Humas', 'X-Z', 'Memimpin dengan integritas dan dedikasi tinggi. Berpengalaman dalam organisasi sejak kelas SD. Meraih Gelar Duta Siswa Daerah dan Provinsi dan aktif dalam kegiatan sosial.', ['Leadership', 'Public Speaking', 'Manajemen Organisasi'], ['Juara 1 Liga Pelajar Jakarta', 'Staff Program Learning Center Forum OSIS Jawa Barat', 'Wakil Ketua AJSSR 2025'], {instagram: 'syahril_nizhom', whatsapp: '6281808344242'},'https://i.imgur.com/XiNrpYA.jpeg')">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://i.imgur.com/XiNrpYA.jpeg" alt="Tyvanie Rahman"
+                                    class="w-full h-full object-cover" onclick="openPortfolio('Tyvanie Rahman')" />
+                            </div>
+
+                            <h5 class="font-heading font-semibold text-blue-dark mb-1">Tyvanie Rahman</h5>
+                            <p class="text-pink-600 font-medium mb-1 text-sm">Anggota Divisi Humas</p>
+                            <p class="text-xs text-neutral-secondary">X-Z</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 🔹END_ANGGOTA_OSIS🔹 -->
+            </div>
+    </section>
+
+    <!-- Program Section -->
+    <section id="program" class="section-padding">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="font-heading font-bold text-3xl md:text-4xl text-blue-dark mb-4">Program & Kegiatan</h2>
+                <p class="text-lg text-neutral-secondary max-w-2xl mx-auto">
+                    Berbagai program unggulan yang dirancang untuk mengembangkan potensi siswa dan membangun karakter
+                    kepemimpinan.
+                </p>
+            </div>
+
+            <!-- 🔸START_PROGRAM_OSIS🔸 -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card-luxury bg-white p-8 rounded-2xl cursor-pointer"
+                    onclick="openProgramDetail('Leadership Training', '15-17 Maret 2024', 'Program pelatihan kepemimpinan untuk mengembangkan soft skills dan karakter pemimpin masa depan.', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.')">
+                    <div
+                        class="w-16 h-16 bg-blue-primary bg-opacity-10 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-blue-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-heading font-semibold text-xl text-blue-dark mb-4">Leadership Training</h3>
+                    <p class="text-neutral-secondary mb-6">Program pelatihan kepemimpinan untuk mengembangkan soft
+                        skills dan karakter pemimpin masa depan.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-blue-primary font-medium">15 November 2025</span>
+                        <button class="text-blue-primary hover:text-blue-dark transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-luxury bg-white p-8 rounded-2xl cursor-pointer"
+                    onclick="openProgramDetail('Science Fair', '22-24 April 2024', 'Kompetisi sains tahunan untuk mendorong inovasi dan kreativitas siswa dalam bidang STEM.', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris vel magna vel nulla tempor consectetur. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Donec velit neque, auctor sit amet aliquam vel, ullamcorper sit amet ligula. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante. Donec eu libero sit amet quam egestas semper.')">
+                    <div
+                        class="w-16 h-16 bg-blue-primary bg-opacity-10 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-blue-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-heading font-semibold text-xl text-blue-dark mb-4">Pelajar Berpijar</h3>
+                    <p class="text-neutral-secondary mb-6">Sebuah program yang dilaksanakan untuk siswa
+                        eksternal/internal semacam kegiatan seminar, webinar dan FGD yang di hadiri oleh sosok
+                        inspirator</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-blue-primary font-medium">22 Desember 2025</span>
+                        <button class="text-blue-primary hover:text-blue-dark transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-luxury bg-white p-8 rounded-2xl cursor-pointer"
+                    onclick="openProgramDetail('Bakti Sosial', 'Setiap Tahun', 'Program pengabdian masyarakat untuk menumbuhkan rasa empati dan kepedulian sosial siswa.', 'Program ini merupakan kegiatan bantuan sosial yang dikelola oleh siswa kelas 10 SMA Islam Alam dan Sains Al-Jannah sebagai bentuk pengabdian kepada masyarakat. Melalui program ini, para siswa menargetkan pengumpulan dana dalam jumlah besar yang diperoleh dari berbagai sumber, seperti kegiatan entrepreneur atau penjualan, donasi dari masyarakat, serta dukungan sponsor. Seluruh dana yang terkumpul akan dialokasikan untuk kebutuhan sosial, termasuk pembangunan fasilitas masyarakat serta penyediaan sembako dan kebutuhan pokok bagi pihak yang membutuhkan. Dengan adanya program ini, diharapkan tercipta dampak nyata yang bermanfaat dan berkelanjutan bagi masyarakat sekitar.')">
+                    <div
+                        class="w-16 h-16 bg-blue-primary bg-opacity-10 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-blue-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-heading font-semibold text-xl text-blue-dark mb-4">AJSSR</h3>
+                    <p class="text-neutral-secondary mb-6">Program pengabdian masyarakat untuk menumbuhkan rasa empati
+                        dan kepedulian sosial siswa.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-blue-primary font-medium">1 Tahun sekali, dilakukan saat kelas
+                            10</span>
+                        <button class="text-blue-primary hover:text-blue-dark transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- 🔸END_PROGRAM_OSIS🔸 -->
+        </div>
+    </section>
+
+    <!-- Pengumuman Section -->
+    <section id="pengumuman" class="section-padding bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="font-heading font-bold text-3xl md:text-4xl text-blue-dark mb-4">Pengumuman Terbaru</h2>
+                <p class="text-lg text-neutral-secondary max-w-2xl mx-auto">
+                    Informasi terkini seputar kegiatan dan program OSIS yang perlu diketahui seluruh siswa.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <article class="card-luxury bg-white rounded-2xl overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-blue-primary to-blue-luxury"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span
+                                class="bg-blue-primary bg-opacity-10 text-blue-primary px-3 py-1 rounded-full text-xs font-medium">Pengumuman</span>
+                            <span class="text-xs text-neutral-secondary">12 November 2025</span>
+                        </div>
+                        <h3 class="font-heading font-semibold text-lg text-blue-dark mb-3">Pendaftaran Leadership
+                            Training Dibuka</h3>
+                        <p class="text-neutral-secondary text-sm mb-4">Kesempatan emas untuk mengembangkan jiwa
+                            kepemimpinan. Daftar sekarang dan raih pengalaman berharga...</p>
+                        <button class="text-blue-primary font-medium text-sm hover:text-blue-dark transition-colors">
+                            Baca Selengkapnya →
+                        </button>
+                    </div>
+                </article>
+
+                <article class="card-luxury bg-white rounded-2xl overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-green-400 to-green-600"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span
+                                class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-xs font-medium">Event</span>
+                            <span class="text-xs text-neutral-secondary">10 Maret 2025</span>
+                        </div>
+                        <h3 class="font-heading font-semibold text-lg text-blue-dark mb-3">Hasil Science Fair 2024</h3>
+                        <p class="text-neutral-secondary text-sm mb-4">Selamat kepada para pemenang (apa?). Inovasi dan
+                            kreativitas kalian sangat membanggakan...</p>
+                        <button class="text-blue-primary font-medium text-sm hover:text-blue-dark transition-colors">
+                            Baca Selengkapnya →
+                        </button>
+                    </div>
+                </article>
+
+                <article class="card-luxury bg-white rounded-2xl overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-purple-400 to-purple-600"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span
+                                class="bg-purple-100 text-purple-600 px-3 py-1 rounded-full text-xs font-medium">Info</span>
+                            <span class="text-xs text-neutral-secondary">1 Oktober 2025</span>
+                        </div>
+                        <h3 class="font-heading font-semibold text-lg text-blue-dark mb-3">Jadwal Kegiatan Bulan (APA
+                            GITU)</h3>
+                        <p class="text-neutral-secondary text-sm mb-4">Simak jadwal lengkap kegiatan OSIS SMA AJ. Jangan
+                            sampai terlewat ya...</p>
+                        <button class="text-blue-primary font-medium text-sm hover:text-blue-dark transition-colors">
+                            Baca Selengkapnya →
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Galeri Section -->
+    <section id="galeri" class="section-padding bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="font-heading font-bold text-3xl md:text-4xl text-blue-dark mb-4">Galeri Kegiatan</h2>
+                <p class="text-lg text-neutral-secondary max-w-2xl mx-auto">
+                    Dokumentasi berbagai kegiatan dan program OSIS yang telah terlaksana.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <div class="aspect-square bg-gradient-to-br from-blue-primary to-blue-luxury rounded-xl overflow-hidden card-luxury cursor-pointer"
+                    onclick="openLightbox('Leadership Training 2024')">
+                    <div class="w-full h-full flex items-center justify-center text-white">
+                        <div class="text-center">
+                            <svg class="w-8 h-8 mx-auto mb-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                            <p class="text-xs">Leadership Training</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="aspect-square bg-gradient-to-br from-green-400 to-green-600 rounded-xl overflow-hidden card-luxury cursor-pointer"
+                    onclick="openLightbox('Science Fair 2024')">
+                    <div class="w-full h-full flex items-center justify-center text-white">
+                        <div class="text-center">
+                            <svg class="w-8 h-8 mx-auto mb-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                            <p class="text-xs">Science Fair</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="aspect-square bg-gradient-to-br from-purple-400 to-purple-600 rounded-xl overflow-hidden card-luxury cursor-pointer"
+                    onclick="openLightbox('Bakti Sosial')">
+                    <div class="w-full h-full flex items-center justify-center text-white">
+                        <div class="text-center">
+                            <svg class="w-8 h-8 mx-auto mb-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                            <p class="text-xs">Bakti Sosial</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="aspect-square bg-gradient-to-br from-orange-400 to-orange-600 rounded-xl overflow-hidden card-luxury cursor-pointer"
+                    onclick="openLightbox('Rapat Koordinasi')">
+                    <div class="w-full h-full flex items-center justify-center text-white">
+                        <div class="text-center">
+                            <svg class="w-8 h-8 mx-auto mb-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                            <p class="text-xs">Rapat Koordinasi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak Section -->
+    <section id="kontak" class="section-padding">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="font-heading font-bold text-3xl md:text-4xl text-blue-dark mb-4">Hubungi Kami</h2>
+                <p class="text-lg text-neutral-secondary max-w-2xl mx-auto">
+                    Ada pertanyaan atau saran? Jangan ragu untuk menghubungi kami melalui berbagai channel komunikasi.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="card-luxury bg-white p-8 rounded-2xl text-center">
+                    <div
+                        class="w-16 h-16 bg-blue-primary bg-opacity-10 rounded-xl flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-blue-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-heading font-semibold text-xl text-blue-dark mb-2">Email</h3>
+                    <p class="text-neutral-secondary mb-4">Kirim email untuk pertanyaan resmi</p>
+                    <a href="stucosmaiasaljannah@gmail.com?subject=Pertanyaan%20OSIS&body=Halo%20OSIS,%20saya%20ingin%20bertanya..."
+                        class="text-blue-primary hover:text-blue-dark transition-colors font-medium">
+                        EMAIL OSIS SMA AJ
+                    </a>
+                </div>
+
+                <div class="card-luxury bg-white p-8 rounded-2xl text-center">
+                    <div
+                        class="w-16 h-16 bg-blue-primary bg-opacity-10 rounded-xl flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-blue-primary" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 2.079.549 4.090 1.595 5.849L.029 24l6.273-1.565A11.952 11.952 0 0012.017 24c6.624 0 11.99-5.367 11.99-11.987C24.007 5.367 18.641.001 12.017.001zM12.017 21.947c-1.896 0-3.747-.513-5.325-1.486l-.382-.226-3.962.99.999-3.648-.248-.395a9.896 9.896 0 01-1.54-5.194c0-5.493 4.467-9.96 9.96-9.96s9.96 4.467 9.96 9.96c0 5.493-4.467 9.96-9.96 9.96z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-heading font-semibold text-xl text-blue-dark mb-2">WhatsApp</h3>
+                    <p class="text-neutral-secondary mb-4">Chat langsung untuk menanyakan</p>
+                    <a href="https://wa.me/6287786447938?text=Halo%20OSIS%2C%20saya%20mau%20bertanya" target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-blue-primary hover:text-blue-dark transition-colors font-medium">
+                        Nomor WhatsApp
+                    </a>
+                </div>
+
+                <div class="card-luxury bg-white p-8 rounded-2xl text-center">
+                    <div
+                        class="w-16 h-16 bg-blue-primary bg-opacity-10 rounded-xl flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-blue-primary" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-heading font-semibold text-xl text-blue-dark mb-2">Instagram</h3>
+                    <p class="text-neutral-secondary mb-4">Follow untuk update terbaru</p>
+                    <a href="https://www.instagram.com/osis.smaaljannah?igsh=MWlyNTJmOXM1ZGNqaw==" target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-blue-primary hover:text-blue-dark transition-colors font-medium">
+                        @osis.smaaljannah
+                    </a>
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-blue-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="col-span-2">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-12 h-12 bg-blue-primary rounded-lg flex items-center justify-center">
+                            <span class="text-white font-heading font-bold text-xl">E</span>
+                        </div>
+                        <span class="font-heading font-bold text-2xl">E-OSIS</span>
+                    </div>
+                    <p class="text-blue-100 mb-6 max-w-md">
+                        Platform digital resmi OSIS untuk menghubungkan siswa, guru, dan seluruh komunitas sekolah dalam
+                        satu ekosistem yang terintegrasi.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://instagram.com/osis_sekolah" target="_blank" rel="noopener noreferrer"
+                            class="w-10 h-10 bg-blue-primary bg-opacity-20 rounded-lg flex items-center justify-center hover:bg-opacity-30 transition-all">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                            </svg>
+                        </a>
+                        <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer"
+                            class="w-10 h-10 bg-blue-primary bg-opacity-20 rounded-lg flex items-center justify-center hover:bg-opacity-30 transition-all">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 2.079.549 4.090 1.595 5.849L.029 24l6.273-1.565A11.952 11.952 0 0012.017 24c6.624 0 11.99-5.367 11.99-11.987C24.007 5.367 18.641.001 12.017.001zM12.017 21.947c-1.896 0-3.747-.513-5.325-1.486l-.382-.226-3.962.99.999-3.648-.248-.395a9.896 9.896 0 01-1.54-5.194c0-5.493 4.467-9.96 9.96-9.96s9.96 4.467 9.96 9.96c0 5.493-4.467 9.96-9.96 9.96z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-semibold text-lg mb-4">Menu Utama</h4>
+                    <ul class="space-y-2 text-blue-100">
+                        <li><a href="#beranda" class="hover:text-white transition-colors">Beranda</a></li>
+                        <li><a href="#tentang" class="hover:text-white transition-colors">Tentang</a></li>
+                        <li><a href="#program" class="hover:text-white transition-colors">Program</a></li>
+                        <li><a href="#pengumuman" class="hover:text-white transition-colors">Pengumuman</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-semibold text-lg mb-4">Kontak</h4>
+                    <ul class="space-y-2 text-blue-100">
+                        <li>Email: stucosmaiasaljannah@gmail.com</li>
+                        <li>WhatsApp: 6287786447938</li>
+                        <li>Instagram: @osissmaaljannah</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-blue-primary border-opacity-20 mt-8 pt-8 text-center text-blue-100">
+                <p>&copy; 2025 E-OSIS AJ. Semua hak cipta dilindungi. Dibuat dengan ❤️ untuk kemajuan sekolah.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 bg-black bg-opacity-75 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl p-6 max-w-2xl w-full">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="lightboxTitle" class="font-heading font-semibold text-xl text-blue-dark"></h3>
+                <button onclick="closeLightbox()" class="text-neutral-secondary hover:text-blue-dark">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div
+                class="aspect-video bg-gradient-to-br from-blue-primary to-blue-luxury rounded-xl flex items-center justify-center text-white">
+                <div class="text-center">
+                    <svg class="w-16 h-16 mx-auto mb-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd"
+                            d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z"
+                            clip-rule="evenodd" />
+                    </svg>
+                    <p>Dokumentasi Kegiatan OSIS</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Portfolio Modal -->
+    <div id="portfolioModal" class="fixed inset-0 bg-black bg-opacity-75 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl p-6 max-w-lg w-full max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="font-heading font-semibold text-xl text-blue-dark">Portfolio Siswa</h3>
+                <button onclick="closePortfolio()" class="text-neutral-secondary hover:text-blue-dark">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="text-center mb-6">
+                <div id="portfolioAvatar"
+                    class="w-24 h-24 bg-gradient-to-br from-blue-primary to-blue-luxury rounded-full mx-auto mb-4 flex items-center justify-center">
+                    <span id="portfolioInitials" class="text-white font-heading font-bold text-2xl"></span>
+                </div>
+                <h4 id="portfolioName" class="font-heading font-bold text-xl text-blue-dark mb-1"></h4>
+                <p id="portfolioPosition" class="text-blue-primary font-medium mb-1"></p>
+                <p id="portfolioClass" class="text-sm text-neutral-secondary"></p>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <h5 class="font-heading font-semibold text-blue-dark mb-2">Tentang</h5>
+                    <p id="portfolioDescription" class="text-neutral-secondary text-sm leading-relaxed"></p>
+                </div>
+
+                <div>
+                    <h5 class="font-heading font-semibold text-blue-dark mb-3">Keahlian</h5>
+                    <div id="portfolioSkills" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <div class="pt-4 border-t border-gray-100">
+                    <button onclick="closePortfolio()"
+                        class="w-full bg-blue-primary text-white py-3 rounded-lg font-medium hover:bg-blue-luxury transition-colors">
+                        Tutup Portfolio
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Program Detail Modal -->
+    <div id="programModal" class="fixed inset-0 bg-black bg-opacity-75 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 id="programTitle" class="font-heading font-semibold text-2xl text-blue-dark"></h3>
+                <button onclick="closeProgramDetail()" class="text-neutral-secondary hover:text-blue-dark">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="mb-6">
+                <div class="flex items-center gap-2 mb-4">
+                    <svg class="w-5 h-5 text-blue-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    <span id="programDate" class="text-blue-primary font-medium"></span>
+                </div>
+                <p id="programSummary" class="text-neutral-secondary mb-4"></p>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <h5 class="font-heading font-semibold text-lg text-blue-dark mb-3">Detail Program</h5>
+                    <p id="programDescription" class="text-neutral-secondary leading-relaxed"></p>
+                </div>
+
+                <div class="pt-6 border-t border-gray-100 flex gap-3">
+                    <button onclick="closeProgramDetail()"
+                        class="flex-1 bg-gray-100 text-gray-700 py-3 rounded-lg font-medium hover:bg-gray-200 transition-colors">
+                        Tutup
+                    </button>
+
+                </div>
+            </div>
+
+            <script>
+                // Mobile menu toggle
+                function toggleMobileMenu() {
+                    const menu = document.getElementById('mobileMenu');
+                    menu.classList.toggle('hidden');
+                }
+
+
+
+                // Lightbox functionality
+                function openLightbox(title) {
+                    document.getElementById('lightboxTitle').textContent = title;
+                    document.getElementById('lightbox').classList.remove('hidden');
+                    document.getElementById('lightbox').classList.add('flex');
+                    document.body.style.overflow = 'hidden';
+                }
+
+                function closeLightbox() {
+                    document.getElementById('lightbox').classList.add('hidden');
+                    document.getElementById('lightbox').classList.remove('flex');
+                    document.body.style.overflow = 'auto';
+                }
+
+                // Portfolio functionality
+                function openPortfolio(name, position, kelas, description, skills = [], achievements = [], contacts = {}, image = '') {
+                    // Set basic info
+                    document.getElementById('portfolioName').textContent = name;
+                    document.getElementById('portfolioPosition').textContent = position;
+                    document.getElementById('portfolioClass').textContent = kelas;
+                    document.getElementById('portfolioDescription').textContent = description;
+
+                    // Set initials
+                    const initials = name.split(' ').map(word => word[0]).join('');
+                    // avatar element
+                    const avatar = document.getElementById('portfolioAvatar');
+
+                    // If image string provided, show it; otherwise show initials
+                    if (image && typeof image === 'string') {
+                        avatar.innerHTML = `<img src="${image}" alt="${name}" class="w-full h-full object-cover rounded-full"/>`;
+                    } else {
+                        // fallback to initials and keep existing background classes
+                        document.getElementById('portfolioInitials').textContent = initials;
+                        // you may want to ensure avatar.className remains set below
+                    }
+
+                    // Set avatar color based on division (keep your existing logic)
+                    if (position.includes('Ketua OSIS') || position.includes('Wakil Ketua')) {
+                        avatar.className = 'w-24 h-24 bg-gradient-to-br from-blue-primary to-blue-luxury rounded-full mx-auto mb-4 flex items-center justify-center';
+                    } else if (position.includes('Sekretaris') || position.includes('Bendahara')) {
+                        avatar.className = 'w-24 h-24 bg-gradient-to-br from-green-400 to-green-600 rounded-full mx-auto mb-4 flex items-center justify-center';
+                    } else if (position.includes('Islam')) {
+                        avatar.className = 'w-24 h-24 bg-gradient-to-br from-purple-400 to-purple-600 rounded-full mx-auto mb-4 flex items-center justify-center';
+                    } else if (position.includes('Alam')) {
+                        avatar.className = 'w-24 h-24 bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-full mx-auto mb-4 flex items-center justify-center';
+                    } else if (position.includes('Sains')) {
+                        avatar.className = 'w-24 h-24 bg-gradient-to-br from-cyan-400 to-cyan-600 rounded-full mx-auto mb-4 flex items-center justify-center';
+                    } else if (position.includes('Kreatif')) {
+                        avatar.className = 'w-24 h-24 bg-gradient-to-br from-orange-400 to-orange-600 rounded-full mx-auto mb-4 flex items-center justify-center';
+                    }
+
+                    // Set skills (your existing code)
+                    const skillsContainer = document.getElementById('portfolioSkills');
+                    skillsContainer.innerHTML = '';
+                    (skills || []).forEach(skill => {
+                        const skillBadge = document.createElement('span');
+                        skillBadge.className = 'bg-blue-primary bg-opacity-10 text-blue-primary px-3 py-1 rounded-full text-xs font-medium';
+                        skillBadge.textContent = skill;
+                        skillsContainer.appendChild(skillBadge);
+                    });
+
+                    // Optionally display achievements or contacts somewhere if you have fields (skip if not)
+                    // e.g. you could append achievements to a container:
+                    // const achContainer = document.getElementById('portfolioAchievements');
+                    // achContainer.innerHTML = achievements.map(a => `<li>${a}</li>`).join('');
+
+                    // Show modal
+                    document.getElementById('portfolioModal').classList.remove('hidden');
+                    document.getElementById('portfolioModal').classList.add('flex');
+                    document.body.style.overflow = 'hidden';
+                }
+
+                function closePortfolio() {
+                    document.getElementById('portfolioModal').classList.add('hidden');
+                    document.getElementById('portfolioModal').classList.remove('flex');
+                    document.body.style.overflow = 'auto';
+                }
+
+                // Smooth scrolling for navigation links
+                document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                    anchor.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        const target = document.querySelector(this.getAttribute('href'));
+                        if (target) {
+                            target.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+
+                            // Close mobile menu if open
+                            const mobileMenu = document.getElementById('mobileMenu');
+                            if (!mobileMenu.classList.contains('hidden')) {
+                                mobileMenu.classList.add('hidden');
+                            }
+                        }
+                    });
+                });
+
+                // Close lightbox when clicking outside
+                document.getElementById('lightbox').addEventListener('click', function (e) {
+                    if (e.target === this) {
+                        closeLightbox();
+                    }
+                });
+
+                // Close portfolio when clicking outside
+                document.getElementById('portfolioModal').addEventListener('click', function (e) {
+                    if (e.target === this) {
+                        closePortfolio();
+                    }
+                });
+
+                // Program detail functionality
+                function openProgramDetail(title, date, summary, description) {
+                    document.getElementById('programTitle').textContent = title;
+                    document.getElementById('programDate').textContent = date;
+                    document.getElementById('programSummary').textContent = summary;
+                    document.getElementById('programDescription').textContent = description;
+
+                    document.getElementById('programModal').classList.remove('hidden');
+                    document.getElementById('programModal').classList.add('flex');
+                    document.body.style.overflow = 'hidden';
+                }
+
+                function closeProgramDetail() {
+                    document.getElementById('programModal').classList.add('hidden');
+                    document.getElementById('programModal').classList.remove('flex');
+                    document.body.style.overflow = 'auto';
+                }
+
+                // Close program modal when clicking outside
+                document.getElementById('programModal').addEventListener('click', function (e) {
+                    if (e.target === this) {
+                        closeProgramDetail();
+                    }
+                });
+
+                // Close modals with Escape key
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape') {
+                        closeLightbox();
+                        closePortfolio();
+                        closeProgramDetail();
+                    }
+                });
+            </script>
+            <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'986cda2ae6b18339',t:'MTc1OTE2MzI5MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+
+</html>
